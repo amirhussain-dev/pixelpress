@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Compress photos to an exact KB size or under a size limit. Convert JPEG, PNG, WebP, HEIC and more. Everything stays in your browser."><title>PixelPress | Exact KB Image Compressor</title><link rel="stylesheet" href="styles.css"><script defer src="compress.js"></script><script defer src="app.js"></script></head>
+<body>
+<header class="mast"><a class="brand" href="#"><span class="logo" aria-hidden="true">▦</span>PixelPress</a><span>Image tools by <a href="https://github.com/amirhussain-dev">Amir Hussain</a></span></header>
+<main>
+<section class="hero"><h1>Photos that fit<span>.</span></h1><p>Pick a file size, drop in your photos, and download images ready for upload.</p></section>
+<div class="workbench">
+<section class="upload" aria-labelledby="upload-title">
+<h2 id="upload-title">Add photos</h2>
+<div id="drop-zone" class="drop" tabindex="0" role="button" aria-label="Choose or drop photos">
+<div class="upload-icon" aria-hidden="true">▣</div><strong>Drop images here</strong><span>or <b>browse files</b></span>
+</div>
+<input type="file" id="files" multiple hidden accept="image/*,.heic,.heif,.tif,.tiff,.avif,.svg,.bmp,.ico,.jxl">
+<p class="hint">JPEG, PNG, WebP, HEIC, HEIF, TIFF, AVIF, GIF, BMP, ICO and SVG. Animated images use a single frame.</p>
+</section>
+<section class="settings" aria-labelledby="settings-title">
+<h2 id="settings-title">Compression settings</h2>
+<form id="settings-form">
+<div class="pair"><label for="target">Target file size<div class="unit-field"><input id="target" type="number" value="100" min="1" max="25000" step="1" required><span>KB</span></div></label>
+<label for="format">Output format<select id="format"><option value="auto">Auto</option><option value="image/jpeg">JPEG</option><option value="image/webp">WebP</option><option value="image/png">PNG</option></select></label></div>
+<div class="presets" aria-label="File size presets"><button type="button" data-kb="20">20 KB</button><button type="button" data-kb="50">50 KB</button><button type="button" data-kb="100">100 KB</button><button type="button" data-kb="200">200 KB</button><button type="button" data-kb="500">500 KB</button></div>
+<label for="size-mode">Sizing<select id="size-mode"><option value="exact">Exact size</option><option value="under">At or under target</option></select></label>
+<details><summary>More options</summary><label for="edge">Maximum width or height (px)<input id="edge" type="number" min="64" max="8192" step="1" value="4096" required></label></details>
+<p class="hint" id="size-help">1 KB = 1,000 bytes. Exact size adds filler metadata when the compressed image is smaller.</p>
+<button id="compress" class="primary" type="submit" disabled>Compress images</button>
+</form></section></div>
+<section class="results" aria-labelledby="results-title">
+<div class="results-head"><div><h2 id="results-title">Your files</h2><p id="status" role="status">Photos are processed on your device.</p></div><div class="actions"><button id="zip" type="button" disabled>Download all ZIP</button><button id="clear" type="button" disabled>Clear all</button></div></div>
+<div id="queue"></div><p id="empty">Add an image to see the original and compressed sizes here.</p>
+</section>
+</main>
+<footer><span>Local processing · No uploads to a server</span><a href="https://github.com/amirhussain-dev">GitHub</a></footer>
+<dialog id="compare" aria-labelledby="compare-title"><div class="compare-head"><h2 id="compare-title">Image comparison</h2><form method="dialog"><button>Close</button></form></div><div class="comparison"><figure><figcaption id="before-label">Original</figcaption><img id="before" alt="Original image preview"></figure><figure><figcaption id="after-label">Result</figcaption><img id="after" alt="Compressed image preview"></figure></div></dialog></body></html>
